@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
 
-  --color-text: #31252d;
-  --color-muted: #665661;
-  --color-background: #fffaf5;
+  --color-text: #34242d;
+  --color-muted: #765e68;
+  --color-background: #fffaf3;
   --color-surface: #ffffff;
-  --color-accent: #a13b61;
-  --color-accent-soft: #f5dce5;
-  --color-border: #e7dbe0;
+  --color-accent: #a93f62;
+  --color-accent-soft: #f6dce3;
+  --color-border: #eadde0;
 
   --space-1: 0.5rem;
   --space-2: 0.75rem;
@@ -24,13 +24,13 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-text: #fff5f8;
-  --color-muted: #dfcbd3;
-  --color-background: #211820;
-  --color-surface: #30232b;
-  --color-accent: #ff9cba;
-  --color-accent-soft: #462b38;
-  --color-border: #644b57;
+  --color-text: #fff8fa;
+  --color-muted: #e5cdd6;
+  --color-background: #281b22;
+  --color-surface: #392832;
+  --color-accent: #ffb4cb;
+  --color-accent-soft: #503342;
+  --color-border: #745361;
 }
 
 * {
@@ -115,7 +115,7 @@ button {
   border: 2px solid var(--color-accent);
   border-radius: 999px;
   background: var(--color-accent);
-  color: var(--color-background);
+  color: #ffffff;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -134,7 +134,7 @@ button:hover {
 
 .theme-toggle:hover {
   background: var(--color-accent);
-  color: var(--color-background);
+  color: #ffffff;
 }
 
 .intro {
