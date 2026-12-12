@@ -1,86 +1,261 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The front-end projects of Priyanshi Gupta.">
-    <meta property="og:title" content="Priyanshi Gupta — Front-End Developer">
-    <meta property="og:description" content="Responsive websites and interactive front-end projects by Priyanshi Gupta.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yesitspriyanshiduhh-code.github.io/crunchy-frontend-t4-priyanshi/">
-    <title>Priyanshi Gupta | Front-End Developer</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+:root {
+  color-scheme: light;
 
-    <header class="site-header">
-      <a class="brand" href="#main">Priyanshi Gupta</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-      </nav>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
-        Switch to dark theme
-      </button>
-    </header>
+  --color-text: #31252d;
+  --color-muted: #665661;
+  --color-background: #fffaf5;
+  --color-surface: #ffffff;
+  --color-accent: #a13b61;
+  --color-accent-soft: #f5dce5;
+  --color-border: #e7dbe0;
 
-    <main id="main">
-      <section class="intro" aria-labelledby="intro-title">
-        <p class="eyebrow">Front-End Developer</p>
-        <h1 id="intro-title">Hi, I’m Priyanshi Gupta.</h1>
-        <p>I build responsive websites with semantic HTML, mobile-first CSS, and vanilla JavaScript.</p>
-      </section>
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
 
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About me</h2>
-        <p>I create clear page structures, layouts that adapt to different screen sizes, and interactive features such as API-powered search, form validation, and saved favorites.</p>
-      </section>
+  --content-width: 72rem;
+  --corner: 1.25rem;
+}
 
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Selected projects</h2>
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-        <article class="project">
-          <h3>Pink Bakery — Semantic HTML</h3>
-          <p><strong>What it does:</strong> A three-page bakery website with linked pages, navigation, and a contact form.</p>
-          <p><strong>What was hard:</strong> Choosing meaningful HTML elements and keeping the page headings in order.</p>
-          <p><strong>What I’d change:</strong> I’d connect the contact form to a service so messages could be delivered.</p>
-          <p>
-            <a href="https://yesitspriyanshiduhh-code.github.io/crunchy-frontend-t1-priyanshi/">Live site</a>
-            ·
-            <a href="https://github.com/yesitspriyanshiduhh-code/crunchy-frontend-t1-priyanshi">Source code</a>
-          </p>
-        </article>
+  --color-text: #fff5f8;
+  --color-muted: #dfcbd3;
+  --color-background: #211820;
+  --color-surface: #30232b;
+  --color-accent: #ff9cba;
+  --color-accent-soft: #462b38;
+  --color-border: #644b57;
+}
 
-        <article class="project">
-          <h3>Pink Bakery — Responsive Layout</h3>
-          <p><strong>What it does:</strong> A mobile-first bakery page using Flexbox and Grid to adapt its layout to different screen widths.</p>
-          <p><strong>What was hard:</strong> Centering the mobile content and preventing sideways scrolling on narrow screens.</p>
-          <p><strong>What I’d change:</strong> I’d keep refining the spacing and text layout at widths between mobile and desktop.</p>
-          <p>
-            <a href="https://yesitspriyanshiduhh-code.github.io/crunchy-frontend-t2-priyanshi/">Live site</a>
-            ·
-            <a href="https://github.com/yesitspriyanshiduhh-code/crunchy-frontend-t2-priyanshi">Source code</a>
-          </p>
-        </article>
+* {
+  box-sizing: border-box;
+}
 
-        <article class="project">
-          <h3>Recipe Finder</h3>
-          <p><strong>What it does:</strong> A recipe finder that loads recipes from an API, lets visitors search, and saves favorites.</p>
-          <p><strong>What was hard:</strong> Making loading, empty, and error messages work, then checking them with DevTools.</p>
-          <p><strong>What I’d change:</strong> I’d add a retry button for failed requests.</p>
-          <p>
-            <a href="https://yesitspriyanshiduhh-code.github.io/crunchy-frontend-t3-priyanshi/">Live site</a>
-            ·
-            <a href="https://github.com/yesitspriyanshiduhh-code/crunchy-frontend-t3-priyanshi">Source code</a>
-          </p>
-        </article>
-      </section>
-    </main>
+html {
+  scroll-behavior: smooth;
+}
 
-    <footer class="site-footer">
-      <p>Priyanshi Gupta · Front-End Developer</p>
-    </footer>
-  </body>
-</html>
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  transform: translateY(-160%);
+  border-radius: 0.4rem;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+main,
+.site-footer {
+  width: calc(100% - var(--space-4) - var(--space-4));
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+
+.brand {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+nav a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+button {
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-background);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-background);
+}
+
+.theme-toggle {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.theme-toggle:hover {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.intro {
+  margin-block: var(--space-3) var(--space-7);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--corner);
+  background: var(--color-accent-soft);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 16ch;
+  margin-bottom: var(--space-3);
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 4.75rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.intro > p:last-child,
+#about > p {
+  max-width: 60ch;
+  color: var(--color-muted);
+}
+
+#about {
+  margin-block: var(--space-7);
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-block: var(--space-7);
+}
+
+#projects > h2 {
+  grid-column: 1 / -1;
+}
+
+.project {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--corner);
+  background: var(--color-surface);
+}
+
+.project h3 {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.project p {
+  color: var(--color-muted);
+}
+
+.project p:last-child {
+  margin-bottom: 0;
+}
+
+.project a {
+  font-weight: 700;
+}
+
+.site-footer {
+  margin-top: var(--space-7);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+@media (min-width: 44rem) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nav {
+    justify-content: flex-end;
+  }
+
+  .intro {
+    padding: var(--space-7);
+  }
+
+  #projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 68rem) {
+  #projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
