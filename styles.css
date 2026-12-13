@@ -212,6 +212,15 @@ h2 {
   object-fit: cover;
 }
 
+.task1-preview {
+  object-fit: contain;
+  background-color: white;
+}
+
+.task3-preview {
+  object-position: top center;
+}
+
 .project h3 {
   font-family: Georgia, serif;
   font-size: 1.4rem;
